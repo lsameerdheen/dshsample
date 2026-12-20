@@ -20,8 +20,8 @@ if ! dsh plugin --profile "$PROFILE_NAME" list 2>/dev/null | grep -q "dsh-supera
   dsh plugin --profile "$PROFILE_NAME" add "link:/app"
 fi
 
-# Ensure profile config exists; default to container config.
-if [ ! -f "$PROFILE_DIR/cordis.patch.yml" ]; then
+# Ensure profile config exists / includes dsh-superagent settings.
+if [ ! -f "$PROFILE_DIR/cordis.patch.yml" ] || ! grep -q "dsh-superagent" "$PROFILE_DIR/cordis.patch.yml"; then
   cp /app/docker/cordis.patch.yml "$PROFILE_DIR/cordis.patch.yml"
 fi
 
