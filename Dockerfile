@@ -39,7 +39,7 @@ RUN mkdir -p /data/dsh/profiles/superagent
 
 COPY docker/cordis.patch.yml /app/docker/cordis.patch.yml
 COPY docker/entrypoint.sh /usr/local/bin/dsh-superagent-entrypoint
-RUN chmod +x /usr/local/bin/dsh-superagent-entrypoint
+RUN sed -i 's/\r$//' /usr/local/bin/dsh-superagent-entrypoint && chmod +x /usr/local/bin/dsh-superagent-entrypoint
 
 EXPOSE 3082
 VOLUME ["/data"]
