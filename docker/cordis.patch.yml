@@ -1,0 +1,11 @@
+# Container profile config. Mounted/copied to $DSH_HOME/profiles/superagent/cordis.patch.yml by entrypoint.
+- id: webserver
+  config:
+    host: 0.0.0.0
+    port: 3082
+- id: dsh-superagent
+  config:
+    stateDir: /data/dsh/state/superagent
+# Enable Feishu source only when you have configured its CLI:
+# - id: dsh-superagent-feishu
+#   disabled: false

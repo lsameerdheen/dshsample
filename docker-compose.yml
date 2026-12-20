@@ -1,0 +1,28 @@
+services:
+  dsh-superagent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dsh-superagent
+    restart: unless-stopped
+    ports:
+      - "3082:3082"
+    environment:
+      # Persist DSH profile/runtime data under /data.
+      DSH_HOME: /data/dsh
+      DSH_PROFILE: superagent
+      DSH_SUPERAGENT_PORT: "3082"
+      DSH_SUPERAGENT_STATE_DIR: /data/dsh/state/superagent
+      # Optional: pass through if you use a preconfigured gh config mount.
+      # GH_CONFIG_DIR: /data/gh
+    volumes:
+      - dsh-superagent-data:/data
+      # Optional: mount an agent-only GitHub CLI config (created by `gh auth login`).
+      # - ./docker/gh-agent:/data/gh:ro
+      # Optional: mount a local git checkout used by the executor prepare command.
+      # - ./repos:/repos
+    # The panel binds to 0.0.0.0 in the container; keep the host port bound to localhost if desired.
+    # ports: ["127.0.0.1:3082:3082"]
+
+volumes:
+  dsh-superagent-data:
