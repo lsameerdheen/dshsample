@@ -6,7 +6,8 @@ services:
     container_name: dsh-superagent
     restart: unless-stopped
     ports:
-      - "3082:3082"
+      # Bind to localhost by default; remove 127.0.0.1 if you intentionally expose it.
+      - "127.0.0.1:3082:3082"
     environment:
       # Persist DSH profile/runtime data under /data.
       DSH_HOME: /data/dsh
@@ -21,8 +22,6 @@ services:
       # - ./docker/gh-agent:/data/gh:ro
       # Optional: mount a local git checkout used by the executor prepare command.
       # - ./repos:/repos
-    # The panel binds to 0.0.0.0 in the container; keep the host port bound to localhost if desired.
-    # ports: ["127.0.0.1:3082:3082"]
 
 volumes:
   dsh-superagent-data:
